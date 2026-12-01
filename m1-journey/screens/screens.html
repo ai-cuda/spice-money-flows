@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M1 journey – current vs proposed screens</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+@font-face{font-family:"Noto Sans";font-weight:500;src:url(assets/NotoSans-500.ttf)}
+@font-face{font-family:"Noto Sans";font-weight:700;src:url(assets/NotoSans-700.ttf)}
+@font-face{font-family:"Noto Sans";font-weight:800;src:url(assets/NotoSans-800.ttf)}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:500;src:url(assets/NotoSansDevanagari-500.ttf)}
+@font-face{font-family:"Noto Sans Devanagari";font-weight:700;src:url(assets/NotoSansDevanagari-700.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9dbe4;display:flex;flex-wrap:wrap;gap:32px;padding:32px;font-family:var(--font-family-base)}
+.board{width:412px;height:892px;position:relative;overflow:hidden;background:var(--color-bg-surface);border-radius:0;flex:none}
+.sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:12px;font-weight:700;color:var(--color-text-primary)}
+.sb i{font-style:normal;letter-spacing:2px}
+
+/* ---------- CURRENT APP (as built in APK v6.6.62, rebuilt from its layouts) ---------- */
+.cur{--c-ink:#1F2340;--c-soft:#6A6E83;--c-line:#D7DAE3;--c-btn:linear-gradient(90deg,#8486BC 0%,#B77D9C 50%,#EC777F 100%);--c-red:#ED1C24;--c-navy:#293897;background:#fff;color:var(--c-ink)}
+.cur .tb{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.cur .ib{width:34px;height:34px;border-radius:50%;border:1.5px solid #C9CCD8;display:grid;place-items:center}
+.cur .logo{background:var(--c-red);color:#fff;font-weight:800;font-size:12px;padding:4px 9px;border-radius:6px;font-style:italic}
+.cur h1{font-size:23px;line-height:30px;font-weight:700;padding:6px 20px 0}
+.cur .sub{font-size:13.5px;color:var(--c-soft);padding:4px 20px 0;line-height:19px}
+.cur .fld{margin:14px 20px 0;height:52px;border:1px solid var(--c-line);border-radius:8px;display:flex;align-items:center;padding:0 14px;font-size:14px;color:#9095A8;position:relative}
+.cur .fld.v{color:var(--c-ink)}
+.cur .fld small{position:absolute;top:-8px;left:10px;background:#fff;padding:0 4px;font-size:11px;color:var(--c-soft)}
+.cur .btn{margin:0 20px;height:50px;border-radius:10px;background:var(--c-btn);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center}
+.cur .lnk{color:var(--c-navy);font-weight:700;font-size:13px}
+.cur .foot{position:absolute;left:0;right:0;bottom:24px}
+.cur .prog{display:flex;gap:6px;padding:4px 20px 0}
+.cur .prog b{flex:1;height:4px;border-radius:2px;background:#E3E5EC}
+.cur .prog b.on{background:var(--c-navy)}
+.cur .banner{margin:14px 20px 0;border-radius:10px;background:linear-gradient(90deg,#2B3990,#ED1C24);color:#fff;font-size:12.5px;line-height:17px;padding:12px 12px 12px 70px;position:relative;min-height:60px}
+.cur .banner .shopico{position:absolute;left:10px;top:8px;width:50px;height:44px;background:#fff;border-radius:6px}
+.cur .map{margin:12px 20px 0;height:250px;border-radius:12px;overflow:hidden;position:relative;background:#EEF0E6}
+.cur .card{margin:12px 20px 0;border:1px solid var(--c-line);border-radius:12px;padding:14px}
+.cur .row{display:flex;align-items:center;gap:12px}
+.cur .radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--c-navy);display:grid;place-items:center}
+.cur .radio.on::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--c-navy)}
+.cur .otp{display:flex;gap:10px;padding:16px 20px 0}
+.cur .otp b{width:50px;height:54px;border:1px solid var(--c-line);border-radius:8px;display:grid;place-items:center;font-size:20px}
+.cur .steps4{margin:18px 20px 0;display:grid;gap:12px}
+.cur .s4{display:flex;align-items:center;gap:14px;border:1px solid var(--c-line);border-radius:12px;padding:14px}
+.cur .s4 .n{width:34px;height:34px;border-radius:50%;background:#EEF0FA;color:var(--c-navy);font-weight:800;display:grid;place-items:center}
+.cur .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:22px 20px 28px;box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.cur .scrim{position:absolute;inset:0;background:rgba(20,22,40,.5)}
+.cur .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--c-line);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600}
+.cur .tl{margin:16px 20px 0;padding-left:26px;position:relative}
+.cur .tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#21A366}
+.cur .tli{position:relative;margin-bottom:12px;border-radius:10px;padding:12px 14px;font-size:13px}
+.cur .tli::before{content:"";position:absolute;left:-24px;top:14px;width:12px;height:12px;border-radius:50%;border:3px solid #21A366;background:#fff}
+
+/* ---------- PROPOSED (Helix tokens, agent theme) ---------- */
+.new{background:var(--gradient-agent-page);color:var(--color-text-primary)}
+.new .tb{height:52px;display:flex;align-items:center;gap:var(--space-12);padding:0 var(--space-16)}
+.new .back{width:40px;height:40px;border-radius:var(--radius-pill);background:var(--color-bg-surface);box-shadow:var(--shadow-card);display:grid;place-items:center}
+.new .tb .ttl{flex:1}
+.new .help{font-size:var(--text-label-size);font-weight:var(--text-label-weight);color:var(--color-text-link)}
+.new .stepper{padding:var(--space-4) var(--space-20) 0}
+.new .stepper .lbl{display:flex;justify-content:space-between;margin-bottom:var(--space-8)}
+.new .bar{height:var(--size-progress-bar);border-radius:var(--radius-pill);background:var(--color-bg-surface-sunken);overflow:hidden}
+.new .bar i{display:block;height:100%;background:var(--gradient-agent-progress);border-radius:var(--radius-pill)}
+.new .over{color:var(--color-text-tertiary)}
+.new .hd{padding:var(--space-20) var(--space-20) 0}
+.new .hd .t-body{color:var(--color-text-secondary);margin-top:var(--space-4)}
+.new .card{background:var(--color-bg-surface);border-radius:var(--radius-card);box-shadow:var(--shadow-card);margin:var(--space-16) var(--space-16) 0;padding:var(--space-16)}
+.new .cta{height:var(--size-button);border-radius:var(--radius-pill);background:var(--color-action-primary-bg);color:var(--color-action-primary-text);display:flex;align-items:center;justify-content:center;gap:var(--space-8);box-shadow:var(--shadow-raised)}
+.new .cta2{height:var(--size-button);border-radius:var(--radius-pill);border:1.5px solid var(--color-action-secondary-border);color:var(--color-action-secondary-text);display:flex;align-items:center;justify-content:center;gap:var(--space-8);background:var(--color-bg-surface)}
+.new .dock{position:absolute;left:0;right:0;bottom:0;padding:var(--space-16) var(--space-20) var(--space-24);display:grid;gap:var(--space-12)}
+.new .pill{display:inline-flex;align-items:center;gap:var(--space-4);border-radius:var(--radius-pill);padding:var(--space-4) var(--space-12)}
+.new .ok{background:var(--color-status-success-bg);color:var(--color-status-success-text)}
+.new .warn{background:var(--color-status-pending-bg);color:var(--color-status-pending-text)}
+.new .bad{background:var(--color-status-danger-bg);color:var(--color-status-danger-text-on-bg)}
+.new .note{background:var(--color-status-note-bg);border-radius:var(--radius-lg);padding:var(--space-12) var(--space-16);color:var(--color-text-secondary)}
+.new .fld{height:var(--size-input);border-radius:var(--radius-lg);background:var(--color-bg-surface);border:1.5px solid var(--color-border-default);display:flex;align-items:center;padding:0 var(--space-16);gap:var(--space-8)}
+.new .fld.focus{border-color:var(--color-border-focus)}
+.new .fld.lock{background:var(--color-bg-surface-alt)}
+.new .kv{display:flex;justify-content:space-between;align-items:center;padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-default)}
+.new .kv:last-child{border-bottom:0}
+.new .muted{color:var(--color-text-tertiary)}
+.new .sec{color:var(--color-text-secondary)}
+.new .link{color:var(--color-text-link)}
+.new .scrim{position:absolute;inset:0;background:rgba(20,26,69,.45)}
+.new .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--color-bg-surface);border-radius:var(--radius-sheet) var(--radius-sheet) 0 0;box-shadow:var(--shadow-sheet);padding:var(--space-12) var(--space-20) var(--space-24)}
+.new .grab{width:40px;height:5px;border-radius:var(--radius-pill);background:var(--color-border-default);margin:0 auto var(--space-16)}
+.new .glow{position:absolute;border-radius:50%;filter:blur(2px)}
+.new .tag{display:inline-flex;align-items:center;gap:var(--space-4);background:var(--color-bg-inverse);color:var(--color-text-on-inverse);border-radius:var(--radius-pill);padding:var(--space-4) var(--space-12)}
+.new .chips{display:flex;gap:var(--space-8)}
+.new .dchip{flex:1;border-radius:var(--radius-lg);background:var(--color-bg-surface);border:1.5px solid var(--color-border-default);padding:var(--space-8) 0;text-align:center}
+.new .dchip.on{border-color:var(--color-border-focus);background:var(--gradient-agent-ticket);box-shadow:var(--shadow-card)}
+.new .slot{display:flex;align-items:center;gap:var(--space-12);border-radius:var(--radius-lg);border:1.5px solid var(--color-border-default);padding:var(--space-12) var(--space-16);background:var(--color-bg-surface)}
+.new .slot.on{border-color:var(--color-border-focus);background:var(--gradient-agent-ticket)}
+.new .slot .ico{width:40px;height:40px;border-radius:var(--radius-md);display:grid;place-items:center;background:var(--color-bg-surface-alt)}
+.new .rad{width:20px;height:20px;border-radius:50%;border:2px solid var(--color-border-strong);margin-left:auto}
+.new .slot.on .rad{border:6px solid var(--color-border-focus)}
+.new .upi{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-default)}
+.new .upi:last-child{border-bottom:0}
+.new .upi .ab{width:40px;height:40px;border-radius:var(--radius-md);background:var(--color-bg-surface-alt);display:grid;place-items:center;color:var(--color-text-secondary)}
+.new .tlx{position:relative;padding-left:var(--space-32)}
+.new .tlx .it{position:relative;padding-bottom:var(--space-16)}
+.new .tlx .it::before{content:"";position:absolute;left:-23px;top:22px;bottom:-2px;width:2px;background:var(--color-border-default)}
+.new .tlx .it:last-child::before{display:none}
+.new .tlx .it.done::before{background:var(--color-status-success-fill)}
+.new .dot{position:absolute;left:-32px;top:2px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--color-bg-surface);border:2px solid var(--color-border-default)}
+.new .it.done .dot{background:var(--color-status-success-fill);border-color:var(--color-status-success-fill)}
+.new .it.live .dot{border-color:var(--color-brand-secondary);box-shadow:0 0 0 5px var(--color-bg-surface-sunken)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,50,211,.35)}50%{box-shadow:0 0 0 10px rgba(0,50,211,0)}}
+</style>
+</head>
+<body>
+
+<!-- ================= SHARED SVG DEFS ================= -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="map" viewBox="0 0 412 300">
+   <rect width="412" height="300" fill="#EEF0E6"/>
+   <path d="M0 210 C90 190 150 230 240 205 S380 170 412 185 L412 300 L0 300Z" fill="#DCEBD3"/>
+   <rect x="20" y="20" width="90" height="60" rx="6" fill="#E3E5DA"/><rect x="130" y="28" width="70" height="50" rx="6" fill="#E3E5DA"/>
+   <rect x="240" y="18" width="120" height="70" rx="6" fill="#E3E5DA"/><rect x="30" y="118" width="70" height="56" rx="6" fill="#E3E5DA"/>
+   <rect x="270" y="120" width="110" height="52" rx="6" fill="#E3E5DA"/><rect x="140" y="240" width="90" height="44" rx="6" fill="#D2E3C8"/>
+   <path d="M0 100 H412" stroke="#fff" stroke-width="14"/><path d="M0 100 H412" stroke="#F6D88A" stroke-width="5"/>
+   <path d="M220 0 V300" stroke="#fff" stroke-width="12"/><path d="M120 100 C130 160 110 200 60 300" stroke="#fff" stroke-width="8" fill="none"/>
+   <path d="M220 190 H412" stroke="#fff" stroke-width="8"/>
+   <path d="M330 0 C345 60 360 70 412 80" stroke="#BBD7F2" stroke-width="10" fill="none"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 40 52"><path d="M20 0C9 0 0 9 0 20c0 15 20 32 20 32s20-17 20-32C40 9 31 0 20 0z" fill="#ED1C24"/><circle cx="20" cy="20" r="8" fill="#fff"/></symbol>
+  <symbol id="pinN" viewBox="0 0 40 52"><path d="M20 0C9 0 0 9 0 20c0 15 20 32 20 32s20-17 20-32C40 9 31 0 20 0z" fill="#0032D3"/><circle cx="20" cy="20" r="8" fill="#fff"/></symbol>
+  <symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="bk" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="#F7CF6B"/><g stroke="#F2B53F" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></symbol>
+  <symbol id="noon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#FF6B2C"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#FFD8C4" stroke-width="2"/></symbol>
+  <symbol id="eve" viewBox="0 0 24 24"><path d="M3 17h18" stroke="#6F80F2" stroke-width="2" stroke-linecap="round"/><path d="M6 17a6 6 0 0112 0" fill="#A86BEA"/><path d="M12 5v3M5.5 8.5l1.6 1.6M18.5 8.5l-1.6 1.6" stroke="#A86BEA" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="shopill" viewBox="0 0 160 120">
+   <rect x="22" y="44" width="116" height="66" rx="6" fill="#fff" stroke="#141A45" stroke-width="2.5"/>
+   <path d="M14 44 L28 18 H132 L146 44Z" fill="#FA3F00" stroke="#141A45" stroke-width="2.5" stroke-linejoin="round"/>
+   <path d="M14 44 q9.7 12 19.3 0 q9.7 12 19.3 0 q9.7 12 19.3 0 q9.7 12 19.3 0 q9.7 12 19.3 0 q9.7 12 19.3 0 q9.7 12 19.5 0" fill="#FFEBD8" stroke="#141A45" stroke-width="2.5" stroke-linejoin="round"/>
+   <rect x="36" y="64" width="40" height="46" rx="3" fill="#B3C4FA" stroke="#141A45" stroke-width="2.5"/>
+   <rect x="88" y="64" width="36" height="26" rx="3" fill="#F7CF6B" stroke="#141A45" stroke-width="2.5"/>
+   <rect x="52" y="24" width="56" height="12" rx="3" fill="#fff"/>
+  </symbol>
+ </defs>
+</svg>
+
+<!-- =================================================================== -->
+<!-- ============================ CURRENT ============================== -->
+<!-- =================================================================== -->
+
+<!-- C01 Create account using (SIM + CAF consent) -->
+<section class="board cur" id="C01">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="logo">Spice money</span><span></span></div>
+ <h1>Create account using</h1>
+ <div class="card row" style="margin-top:18px"><div style="width:38px;height:38px;border-radius:8px;background:#EEF0FA;display:grid;place-items:center;font-size:11px;font-weight:800;color:#293897">SIM 1</div><div><div style="font-weight:700;font-size:15px">98391 47562</div><div style="font-size:12px;color:#6A6E83">SIM card · Jio</div></div><svg width="18" height="18" style="margin-left:auto;color:#6A6E83"><use href="#arr"/></svg></div>
+ <div class="card row"><div style="width:38px;height:38px;border-radius:8px;background:#EEF0FA;display:grid;place-items:center;font-size:20px;color:#293897">+</div><div style="font-weight:700;font-size:15px">Another number</div></div>
+ <div class="row" style="padding:18px 20px 0;align-items:flex-start"><span style="width:18px;height:18px;border-radius:3px;background:#293897;color:#fff;flex:none;display:grid;place-items:center"><svg width="12" height="12"><use href="#chk"/></svg></span><span style="font-size:12px;line-height:18px;color:#4A4E63">मैं स्पाइस मनी की शर्तों, CAF की शर्तों, और यहाँ प्रस्तुत किए गए मेरे विवरणों का उपयोग करके CAF बनाए जाने से सहमत हूँ</span></div>
+ <div style="padding:18px 20px 0"><span class="lnk">Check your application status ›</span></div>
+ <div class="foot" style="padding:0 20px;font-size:13px;color:#6A6E83">Already have account? <span class="lnk">Login ›</span></div>
+</section>
+
+<!-- C02 OTP -->
+<section class="board cur" id="C02">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="ib"><svg width="16" height="16"><use href="#bk"/></svg></span></div>
+ <h1>Enter 6 Digit OTP sent to 98391 47562</h1>
+ <div class="otp"><b>4</b><b>8</b><b>2</b><b>9</b><b>1</b><b>6</b></div>
+ <div style="padding:14px 20px 0;font-size:13px;color:#6A6E83">Didn't receive OTP? <span class="lnk">Resend SMS</span></div>
+ <div style="height:24px"></div><div class="btn">Verify OTP</div>
+</section>
+
+<!-- C03 4-step dashboard -->
+<section class="board cur" id="C03">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="ib"><svg width="16" height="16"><use href="#bk"/></svg></span><span style="font-size:20px">⋮</span></div>
+ <h1>Become Spice Money banking agent in 4 easy steps</h1>
+ <div class="steps4">
+  <div class="s4"><span class="n">1</span><b>Shop Location</b></div>
+  <div class="s4"><span class="n">2</span><b>Link PAN</b></div>
+  <div class="s4"><span class="n">3</span><b>Verify Aadhaar</b></div>
+  <div class="s4"><span class="n">4</span><b>Link Bank</b></div>
+ </div>
+ <div class="foot"><div style="text-align:center;font-size:12px;color:#6A6E83;margin-bottom:10px">Your details stay <b>100% safe</b> with us</div><div class="btn">Get Started</div></div>
+</section>
+
+<!-- C04 Confirm shop location (map pin) -->
+<section class="board cur" id="C04">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="ib"><svg width="16" height="16"><use href="#bk"/></svg></span><span style="font-size:20px">⋮</span></div>
+ <div class="prog"><b class="on"></b><b></b><b></b><b></b></div>
+ <div class="map"><svg width="372" height="250" viewBox="20 25 372 250"><use href="#map"/></svg><svg width="34" height="44" style="position:absolute;left:169px;top:90px"><use href="#pin"/></svg></div>
+ <h1 style="font-size:20px;padding-top:14px">Confirm your Shop Location</h1>
+ <div class="banner"><span class="shopico"><svg width="50" height="40" viewBox="0 0 160 120"><use href="#shopill"/></svg></span>We will verify your business location at the address shown below.</div>
+ <div class="fld v"><small>Shop Address</small>Shop 12, Ward 7, Main Bazaar Road</div>
+ <div class="fld v"><small>Area</small>Golghar, Gorakhpur</div>
+ <div class="foot"><div class="btn">Confirm</div><div style="text-align:center;font-size:13px;color:#6A6E83;margin-top:12px">Not at shop location? <span class="lnk">Enter Shop Location ›</span></div></div>
+</section>
+
+<!-- C05 Enter shop address (manual) -->
+<section class="board cur" id="C05">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="ib"><svg width="16" height="16"><use href="#bk"/></svg></span><span style="font-size:20px">⋮</span></div>
+ <div class="prog"><b class="on"></b><b></b><b></b><b></b></div>
+ <h1 style="padding-top:14px">Enter Shop Address</h1>
+ <div class="banner"><span class="shopico"><svg width="50" height="40" viewBox="0 0 160 120"><use href="#shopill"/></svg></span>We will verify your business location at the address shown below.</div>
+ <div class="fld v"><small>Shop Address</small>Shop 12, Ward 7, Main Bazaar Road</div>
+ <div class="fld v"><small>Shop PIN Code</small>273001</div>
+ <div class="fld v"><small>District</small>Gorakhpur</div>
+ <div class="fld"><small>Gram Panchayat</small>Gram Panchayat</div>
+ <div class="foot"><div class="btn">Proceed</div></div>
+</section>
+
+<!-- C06 Distributor question sheet -->
+<section class="board cur" id="C06">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="map" style="margin-top:60px;opacity:.6"><svg width="372" height="250" viewBox="20 25 372 250"><use href="#map"/></svg></div>
+ <div class="scrim"></div>
+ <div class="sheet">
+  <div style="font-size:19px;font-weight:700;line-height:25px">Do you know any Spice Money distributor?</div>
+  <div style="font-size:13px;color:#6A6E83;margin-top:6px;line-height:19px">Distributor is a Spice Money partner who helps with Physical verification, Devices and Business support</div>
+  <div class="row" style="margin-top:16px;gap:24px"><span class="row" style="gap:8px"><span class="radio on"></span>Yes</span><span class="row" style="gap:8px"><span class="radio"></span>No</span></div>
+  <div class="fld v" style="margin:16px 0 0"><small>Enter Distributor ID</small>SMD40217</div>
+  <div class="btn" style="margin:20px 0 0">Proceed</div>
+ </div>
+</section>
+
+<!-- C07 PAN -->
+<section class="board cur" id="C07">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="ib"><svg width="16" height="16"><use href="#bk"/></svg></span><span style="font-size:20px">⋮</span></div>
+ <div class="prog"><b class="on"></b><b class="on"></b><b></b><b></b></div>
+ <h1 style="padding-top:14px">Confirm your PAN number</h1>
+ <div class="sub">We found your PAN details using your mobile number.</div>
+ <div class="card row"><span class="radio on"></span><div><div style="font-weight:700">XXXPY 4321 K</div><div style="font-size:12px;color:#6A6E83">RAMESH KUMAR YADAV</div></div></div>
+ <div class="foot"><div class="btn">Confirm</div><div style="text-align:center;font-size:13px;color:#6A6E83;margin-top:12px">Not your PAN? <span class="lnk">Enter your PAN Number ›</span></div></div>
+</section>
+
+<!-- C08 Aadhaar -->
+<section class="board cur" id="C08">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="ib"><svg width="16" height="16"><use href="#bk"/></svg></span><span style="font-size:20px">⋮</span></div>
+ <div class="prog"><b class="on"></b><b class="on"></b><b class="on"></b><b></b></div>
+ <h1 style="padding-top:14px">Aadhaar Number</h1>
+ <div class="sub">We will fetch your Aadhaar details automatically</div>
+ <div class="fld v"><small>Aadhaar Number</small>XXXX XXXX 6612</div>
+ <div style="padding:8px 20px 0;text-align:right"><span class="lnk" style="font-size:12px">Where to find Aadhaar number?</span></div>
+ <div class="card"><div style="font-size:11px;font-weight:700;color:#6A6E83;letter-spacing:.06em">AUTHENTICATION MODE</div>
+  <div class="row" style="margin-top:12px;gap:10px"><span class="chip">OTP</span><span class="chip" style="border-color:#293897;color:#293897">Face Scan</span><span class="chip">Fingerprint</span></div></div>
+ <div class="row" style="padding:14px 20px 0;font-size:12px;color:#4A4E63"><span style="width:18px;height:18px;border-radius:3px;background:#293897;color:#fff;display:grid;place-items:center"><svg width="12" height="12"><use href="#chk"/></svg></span>I (Spice Money Adhikari) accept Aadhaar Consent</div>
+ <div class="foot"><div class="btn">Proceed</div></div>
+</section>
+
+<!-- C09 Link bank (auto fetch) -->
+<section class="board cur" id="C09">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="ib"><svg width="16" height="16"><use href="#bk"/></svg></span><span style="font-size:20px">⋮</span></div>
+ <div class="prog"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
+ <h1 style="padding-top:14px">Link Bank account</h1>
+ <div class="sub">Make sure the bank account is in your name and UPI enabled.</div>
+ <div class="card row"><span class="radio on"></span><div><div style="font-weight:700">State Bank of India</div><div style="font-size:12px;color:#6A6E83">A/c XXXXXX4418 · SBIN0001234</div></div></div>
+ <div class="foot"><div class="btn">Proceed</div><div style="text-align:center;margin-top:12px"><span class="lnk">Link another bank account ›</span></div></div>
+</section>
+
+<!-- C10 Pay ₹1 & verify -->
+<section class="board cur" id="C10">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="ib"><svg width="16" height="16"><use href="#bk"/></svg></span><span style="color:#293897;font-weight:700;font-size:14px">◷ 04:20</span></div>
+ <h1>Link a verified bank account</h1>
+ <div class="sub">Make sure the bank account is in your name and UPI enabled</div>
+ <div style="text-align:center;margin-top:22px;font-weight:700">Pay and verify</div>
+ <div style="text-align:center;font-size:34px;font-weight:800;margin-top:4px">₹1 <span style="font-size:11px;background:#DDF4E6;color:#0A7A3F;padding:3px 8px;border-radius:6px;vertical-align:middle">Refundable</span></div>
+ <div class="card"><div style="font-size:11px;font-weight:700;color:#6A6E83;letter-spacing:.06em">PAY USING</div>
+  <div class="row" style="margin-top:12px"><div style="width:36px;height:36px;border-radius:8px;background:#EEF0FA;display:grid;place-items:center;font-weight:800;font-size:11px;color:#293897">QR</div><div><b>QR</b><div style="font-size:12px;color:#6A6E83">Use any UPI app like Gpay, Phone Pe</div></div></div></div>
+ <div class="foot" style="text-align:center"><span class="lnk">User bank account not linked to UPI ›</span></div>
+</section>
+
+<!-- C11 Application received / status -->
+<section class="board cur" id="C11">
+ <div class="sb" style="background:#009B50;color:#fff">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div style="background:#009B50;color:#fff;padding:14px 20px 22px"><div style="font-size:24px;font-weight:700">Application Received</div><div style="font-size:12.5px;opacity:.9;margin-top:4px">Verification steps are in progress before your ID is generated.</div></div>
+ <div class="tl">
+  <div class="tli" style="background:#EAF8EE"><b>Details submitted</b><div style="color:#0A7A3F;font-size:12px">Approved</div></div>
+  <div class="tli" style="background:#FFF6DE"><b>Detail verification</b> <span style="font-size:11px;color:#0A7A3F;border:1px solid #8FD3A9;border-radius:6px;padding:1px 6px;margin-left:4px">upto 72hrs</span><div style="color:#8A5600;font-size:12px">Pending</div></div>
+  <div class="tli" style="background:#F4F5FA"><b>Physical verification (CPV)</b><div style="color:#6A6E83;font-size:12px">Our Distributor / Executive will visit</div></div>
+  <div class="tli" style="background:#F4F5FA"><b>Agent ID created</b></div>
+ </div>
+ <div style="display:flex;gap:10px;padding:6px 20px 0"><span class="btn" style="margin:0;flex:1;height:40px;font-size:13px;background:linear-gradient(90deg,#2B3990,#ED1C24)">Call Distributor</span><span class="btn" style="margin:0;flex:1;height:40px;font-size:13px;background:linear-gradient(90deg,#2B3990,#ED1C24)">Call Executive</span></div>
+ <div class="foot"><div style="text-align:center;font-size:12px;color:#6A6E83;margin-bottom:10px">Check your application status here.</div><div class="btn" style="background:linear-gradient(90deg,#2B3990,#ED1C24)">Refresh status ↻</div></div>
+</section>
+
+<!-- =================================================================== -->
+<!-- ============================ PROPOSED ============================= -->
+<!-- =================================================================== -->
+
+<!-- P01 Shop location with live pincode serviceability check (serviceable) -->
+<section class="board new" id="P01">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="back"><svg width="18" height="18"><use href="#bk"/></svg></span><span class="ttl t-body-strong">Shop location</span><span class="help">Help</span></div>
+ <div class="stepper"><div class="lbl"><span class="t-overline over">Step 1 of 4 · Shop</span><span class="t-label sec">Next: PAN</span></div><div class="bar"><i style="width:25%"></i></div></div>
+ <div style="position:relative;margin:var(--space-16) var(--space-16) 0;height:262px;border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-card)">
+  <svg width="380" height="262" viewBox="16 20 380 262"><use href="#map"/></svg>
+  <div style="position:absolute;left:150px;top:72px;width:80px;height:80px;border-radius:50%;background:rgba(0,50,211,.14);animation:pulse 2s infinite"></div>
+  <svg width="40" height="52" style="position:absolute;left:170px;top:62px"><use href="#pinN"/></svg>
+  <span class="tag t-label" style="position:absolute;left:var(--space-12);top:var(--space-12)"><svg width="14" height="14"><use href="#gps"/></svg>Live GPS · ±8 m</span>
+ </div>
+ <div class="card" style="margin-top:-28px;position:relative">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+   <div><div class="t-overline over">Your shop</div><div class="t-title" style="margin-top:var(--space-4)">Main Bazaar Road, Golghar</div><div class="t-body sec">Gorakhpur, Uttar Pradesh</div></div>
+   <svg width="18" height="18" style="color:var(--color-text-tertiary);margin-top:var(--space-4)"><use href="#lock"/></svg>
+  </div>
+  <div class="fld" style="margin-top:var(--space-12)"><span class="t-label muted" style="width:72px">Shop no.</span><span class="t-body-strong">Shop 12, Ward 7</span><svg width="16" height="16" style="margin-left:auto;color:var(--color-text-link)"><use href="#edit"/></svg></div>
+  <div style="display:flex;align-items:center;gap:var(--space-8);margin-top:var(--space-12)">
+   <span class="pill ok t-label"><svg width="14" height="14"><use href="#chk"/></svg>We serve 273001</span><span class="t-label muted">Checked just now</span>
+  </div>
+ </div>
+ <div class="dock"><div class="cta t-button">Confirm shop location <svg width="18" height="18"><use href="#arr"/></svg></div><div class="t-label sec" style="text-align:center">Not at your shop? <span class="link">Go there first – we need live location</span></div></div>
+</section>
+
+<!-- P02 Pincode not serviceable -->
+<section class="board new" id="P02">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="back"><svg width="18" height="18"><use href="#bk"/></svg></span><span class="ttl t-body-strong">Shop location</span></div>
+ <div style="position:relative;margin:var(--space-16) var(--space-16) 0;height:262px;border-radius:var(--radius-card);overflow:hidden;filter:grayscale(.6);opacity:.7">
+  <svg width="380" height="262" viewBox="16 20 380 262"><use href="#map"/></svg>
+ </div>
+ <div class="scrim"></div>
+ <div class="sheet" style="padding-bottom:var(--space-24)">
+  <div class="grab"></div>
+  <div style="position:relative;height:150px;display:grid;place-items:center">
+   <div style="position:absolute;width:150px;height:150px;border-radius:50%;background:var(--gradient-agent-blush)"></div>
+   <div style="position:absolute;width:118px;height:118px;border-radius:50%;border:2px dashed var(--color-status-danger-text);opacity:.5"></div>
+   <svg width="96" height="72" style="position:relative"><use href="#shopill"/></svg>
+  </div>
+  <div style="text-align:center;margin-top:var(--space-8)">
+   <span class="pill bad t-label">Pincode 845401</span>
+   <div class="t-headline" style="margin-top:var(--space-12)">We're not in your area yet</div>
+   <div class="t-body sec" style="margin-top:var(--space-8);padding:0 var(--space-16)">Spice Money services aren't available at this pincode. Check the pincode, or stop here — no PAN, Aadhaar or bank details needed.</div>
+  </div>
+  <div style="display:grid;gap:var(--space-12);margin-top:var(--space-24)">
+   <div class="cta t-button">Update pincode <svg width="18" height="18"><use href="#arr"/></svg></div>
+   <div class="cta2 t-button">Exit</div>
+  </div>
+ </div>
+</section>
+
+<!-- P03 Update pincode sheet -->
+<section class="board new" id="P03">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="back"><svg width="18" height="18"><use href="#bk"/></svg></span><span class="ttl t-body-strong">Shop location</span></div>
+ <div style="position:relative;margin:var(--space-16) var(--space-16) 0;height:262px;border-radius:var(--radius-card);overflow:hidden;opacity:.7"><svg width="380" height="262" viewBox="16 20 380 262"><use href="#map"/></svg></div>
+ <div class="scrim"></div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <div class="t-title">Update shop pincode</div>
+  <div class="t-body sec" style="margin-top:var(--space-4)">Enter the pincode printed on your shop's address.</div>
+  <div class="fld focus" style="margin-top:var(--space-16);height:60px"><span class="t-amount" style="letter-spacing:.3em">273001</span><span class="pill ok t-label" style="margin-left:auto"><svg width="14" height="14"><use href="#chk"/></svg>Serviceable</span></div>
+  <div class="note t-label" style="margin-top:var(--space-12);display:flex;gap:var(--space-8);align-items:flex-start"><svg width="16" height="16" style="flex:none;margin-top:1px"><use href="#info"/></svg>The pincode must match your live shop location. Our team checks it at the visit.</div>
+  <div class="t-label muted" style="margin-top:var(--space-16)">Gorakhpur · Uttar Pradesh</div>
+  <div class="cta t-button" style="margin-top:var(--space-16)">Check &amp; continue <svg width="18" height="18"><use href="#arr"/></svg></div>
+ </div>
+</section>
+
+<!-- P04 Shop photo capture (high-rejection cohort) -->
+<section class="board new" id="P04" style="background:var(--color-bg-inverse);color:var(--color-text-on-inverse)">
+ <div class="sb" style="color:var(--color-text-on-inverse)">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="back" style="background:rgba(255,255,255,.14);box-shadow:none;color:var(--color-text-on-inverse)"><svg width="18" height="18"><use href="#bk"/></svg></span><span class="ttl t-body-strong">Shop photo</span><span class="t-label" style="opacity:.7">1 of 1</span></div>
+ <div style="position:relative;margin:var(--space-8) var(--space-16) 0;height:560px;border-radius:var(--radius-card);overflow:hidden">
+  <img src="assets/shop_front.jpg" style="width:100%;height:100%;object-fit:cover;filter:brightness(.92)">
+  <div style="position:absolute;inset:44px 26px 96px;border:3px solid rgba(255,255,255,.95);border-radius:var(--radius-xl)"></div>
+  <div style="position:absolute;left:0;right:0;top:var(--space-12);text-align:center"><span class="pill t-label" style="background:rgba(20,26,69,.72);color:var(--color-text-on-inverse)">Fit your full shop front in the frame</span></div>
+  <div style="position:absolute;left:0;right:0;bottom:var(--space-16);display:flex;justify-content:center;gap:var(--space-8)">
+   <span class="pill t-label" style="background:rgba(255,255,255,.92);color:var(--color-text-primary)">✓ Signboard</span>
+   <span class="pill t-label" style="background:rgba(255,255,255,.92);color:var(--color-text-primary)">✓ Shop open</span>
+   <span class="pill t-label" style="background:rgba(255,255,255,.92);color:var(--color-text-primary)">✓ Daylight</span>
+  </div>
+ </div>
+ <div style="position:absolute;left:0;right:0;bottom:var(--space-24);display:flex;align-items:center;justify-content:center;gap:var(--space-48)">
+  <span class="t-label" style="opacity:.75;display:flex;gap:var(--space-4);align-items:center"><svg width="14" height="14"><use href="#gps"/></svg>GPS on</span>
+  <span style="width:74px;height:74px;border-radius:50%;border:4px solid var(--color-text-on-inverse);display:grid;place-items:center"><span style="width:58px;height:58px;border-radius:50%;background:var(--color-brand-primary)"></span></span>
+  <span class="t-label" style="opacity:.75">Shop photo<br>only</span>
+ </div>
+</section>
+
+<!-- P05 Shop photo review -->
+<section class="board new" id="P05">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="back"><svg width="18" height="18"><use href="#bk"/></svg></span><span class="ttl t-body-strong">Shop photo</span><span class="help">Help</span></div>
+ <div class="stepper"><div class="lbl"><span class="t-overline over">Step 1 of 5 · Shop</span><span class="t-label sec">Next: PAN</span></div><div class="bar"><i style="width:25%"></i></div></div>
+ <div style="position:relative;margin:var(--space-16) var(--space-16) 0;height:430px;border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow-raised)">
+  <img src="assets/shop_front.jpg" style="width:100%;height:100%;object-fit:cover">
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:var(--space-16);background:linear-gradient(180deg,rgba(20,26,69,0) 0%,rgba(20,26,69,.82) 100%);color:var(--color-text-on-inverse)">
+   <div class="t-label" style="display:flex;gap:var(--space-8);align-items:center"><svg width="14" height="14"><use href="#gps"/></svg>26.7606° N, 83.3732° E · ±8 m</div>
+   <div class="t-label" style="opacity:.85;margin-top:var(--space-4)">01/12/2026 · 11:42 AM · matches shop pin</div>
+  </div>
+  <span class="pill ok t-label" style="position:absolute;right:var(--space-12);top:var(--space-12)"><svg width="14" height="14"><use href="#chk"/></svg>Clear photo</span>
+ </div>
+ <div class="t-body sec" style="padding:var(--space-16) var(--space-20) 0">This helps us confirm your shop before the verification visit.</div>
+ <div class="dock" style="grid-template-columns:1fr 1.6fr"><div class="cta2 t-button"><svg width="18" height="18"><use href="#cam"/></svg>Retake</div><div class="cta t-button">Use this photo <svg width="18" height="18"><use href="#arr"/></svg></div></div>
+</section>
+
+<!-- P06 ₹99 token payment (high-rejection cohort) -->
+<section class="board new" id="P06">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div class="tb"><span class="back"><svg width="18" height="18"><use href="#bk"/></svg></span><span class="ttl t-body-strong">Verification fee</span><span class="help">Help</span></div>
+ <div class="stepper"><div class="lbl"><span class="t-overline over">Step 5 of 5 · Visit fee</span><span class="t-label sec">Last step</span></div><div class="bar"><i style="width:92%"></i></div></div>
+ <div style="position:relative;text-align:center;padding:var(--space-24) var(--space-20) var(--space-8)">
+  <div style="position:absolute;left:50%;top:6px;width:250px;height:150px;margin-left:-125px;border-radius:50%;background:var(--gradient-agent-blush);opacity:.9"></div>
+  <div style="position:relative">
+   <div class="t-overline over">Pay now to book your visit</div>
+   <div style="font-size:52px;line-height:62px;font-weight:800;letter-spacing:-0.03em;margin-top:var(--space-4)">₹99</div>
+   <div class="t-label sec">Ninety-nine rupees</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:var(--space-8)">
+  <div class="kv"><span class="t-body sec">Pay today</span><span class="t-body-strong">₹99</span></div>
+  <div class="kv"><span class="t-body sec">Pay at verification visit</span><span class="t-body-strong">₹400</span></div>
+  <div class="kv"><span class="t-body-strong">Total verification fee</span><span class="t-amount-sm">₹499</span></div>
+ </div>
+ <div class="note t-label" style="margin:var(--space-12) var(--space-16) 0;display:flex;gap:var(--space-8);align-items:flex-start;background:var(--color-status-pending-bg);color:var(--color-status-pending-text)"><svg width="16" height="16" style="flex:none;margin-top:1px"><use href="#info"/></svg><span><b>₹99 is non-refundable.</b> It counts toward your ₹499 fee and confirms you're ready for the shop visit.</span></div>
+ <div class="card" style="padding-top:var(--space-4);padding-bottom:var(--space-4)">
+  <div class="upi"><span class="ab t-label">UPI</span><span class="t-body-strong">Pay with any UPI app</span><span class="rad" style="border:6px solid var(--color-border-focus)"></span></div>
+  <div class="upi"><span class="ab t-label">QR</span><span class="t-body-strong">Scan QR from another phone</span><span class="rad"></span></div>
+ </div>
+ <div class="dock"><div class="cta t-button">Pay ₹99 <svg width="18" height="18"><use href="#arr"/></svg></div></div>
+</section>
+
+<!-- P07 Token paid / application submitted -->
+<section class="board new" id="P07">
+ <div class="sb">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div style="position:relative;height:330px;display:grid;place-items:center;margin-top:var(--space-24)">
+  <div style="position:absolute;width:260px;height:260px;border-radius:50%;background:var(--color-status-success-bg);opacity:.7"></div>
+  <div style="position:absolute;width:190px;height:190px;border-radius:50%;background:var(--color-status-success-bg)"></div>
+  <div style="position:relative;width:110px;height:110px;border-radius:50%;background:var(--color-status-success-fill);color:var(--color-text-on-inverse);display:grid;place-items:center;box-shadow:var(--shadow-raised)"><svg width="58" height="58"><use href="#chk"/></svg></div>
+  <span style="position:absolute;left:92px;top:64px;width:10px;height:10px;border-radius:50%;background:var(--color-accent-gold)"></span>
+  <span style="position:absolute;right:96px;top:90px;width:8px;height:8px;border-radius:2px;background:var(--color-brand-primary);transform:rotate(30deg)"></span>
+  <span style="position:absolute;left:120px;bottom:58px;width:8px;height:8px;border-radius:2px;background:var(--color-brand-secondary);transform:rotate(-20deg)"></span>
+  <span style="position:absolute;right:120px;bottom:70px;width:10px;height:10px;border-radius:50%;background:var(--color-accent-gold)"></span>
+ </div>
+ <div style="text-align:center;padding:0 var(--space-24)">
+  <div class="t-display">Application submitted</div>
+  <div class="t-body-lg sec" style="margin-top:var(--space-8)">₹99 received. One last thing — tell us when you're at your shop.</div>
+ </div>
+ <div class="card">
+  <div class="kv"><span class="t-body sec">Application no.</span><span class="t-body-strong">SM-M1-260412</span></div>
+  <div class="kv"><span class="t-body sec">UPI ref.</span><span class="t-body-strong">633512908871</span></div>
+ </div>
+ <div class="dock"><div class="cta t-button">Pick a visit time <svg width="18" height="18"><use href="#arr"/></svg></div></div>
+</section>
+
+<!-- P08 CPV pending: pick preferred day & time slot -->
+<section class="board new" id="P08">
+ <div class="sb" style="color:var(--color-text-on-inverse);background:var(--gradient-agent-header)">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div style="background:var(--gradient-agent-header);color:var(--color-text-on-inverse);padding:var(--space-8) var(--space-20) var(--space-48);border-radius:0 0 var(--radius-2xl) var(--radius-2xl);position:relative;overflow:hidden">
+  <div style="position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:2px solid rgba(255,255,255,.12)"></div>
+  <div style="position:absolute;right:-10px;top:-10px;width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.12)"></div>
+  <span class="pill t-label" style="background:rgba(255,255,255,.16)">Verification pending</span>
+  <div class="t-headline" style="margin-top:var(--space-12)">When can we visit your shop?</div>
+  <div class="t-body" style="opacity:.85;margin-top:var(--space-4)">Pick a time you'll be there. We'll call before we come.</div>
+ </div>
+ <div class="card" style="margin-top:-32px;position:relative">
+  <div class="t-overline over">Day</div>
+  <div class="chips" style="margin-top:var(--space-8)">
+   <div class="dchip"><div class="t-label muted">Tue</div><div class="t-title">2</div><div class="t-label muted">Dec</div></div>
+   <div class="dchip on"><div class="t-label link">Wed</div><div class="t-title">3</div><div class="t-label link">Dec</div></div>
+   <div class="dchip"><div class="t-label muted">Thu</div><div class="t-title">4</div><div class="t-label muted">Dec</div></div>
+   <div class="dchip"><div class="t-label muted">Fri</div><div class="t-title">5</div><div class="t-label muted">Dec</div></div>
+   <div class="dchip"><div class="t-label muted">Sat</div><div class="t-title">6</div><div class="t-label muted">Dec</div></div>
+  </div>
+  <div class="t-overline over" style="margin-top:var(--space-20)">Time</div>
+  <div style="display:grid;gap:var(--space-8);margin-top:var(--space-8)">
+   <div class="slot"><span class="ico"><svg width="24" height="24"><use href="#sun"/></svg></span><div><div class="t-body-strong">Morning</div><div class="t-label muted">9 AM – 12 PM</div></div><span class="rad"></span></div>
+   <div class="slot on"><span class="ico"><svg width="24" height="24"><use href="#noon"/></svg></span><div><div class="t-body-strong">Afternoon</div><div class="t-label muted">12 PM – 4 PM</div></div><span class="rad"></span></div>
+   <div class="slot"><span class="ico"><svg width="24" height="24"><use href="#eve"/></svg></span><div><div class="t-body-strong">Evening</div><div class="t-label muted">4 PM – 8 PM</div></div><span class="rad"></span></div>
+  </div>
+ </div>
+ <div style="margin:var(--space-16) var(--space-20) 0;display:flex;align-items:center;gap:var(--space-12)"><svg width="72" height="54" viewBox="0 0 160 120" style="flex:none"><use href="#shopill"/></svg><div><div class="t-overline over">Keep ready for the visit</div><div class="t-label sec" style="margin-top:var(--space-4)">Shop open · PAN &amp; Aadhaar card · Signboard visible</div></div></div>
+ <div class="dock"><div class="cta t-button">Confirm Wed 3 Dec, 12–4 PM <svg width="18" height="18"><use href="#arr"/></svg></div></div>
+</section>
+
+<!-- P09 CPV pending: slot booked, status timeline -->
+<section class="board new" id="P09">
+ <div class="sb" style="color:var(--color-text-on-inverse);background:var(--gradient-agent-header)">9:41<i>▮▮▮ ◔ ▮</i></div>
+ <div style="background:var(--gradient-agent-header);color:var(--color-text-on-inverse);padding:var(--space-8) var(--space-20) var(--space-48);border-radius:0 0 var(--radius-2xl) var(--radius-2xl);position:relative;overflow:hidden">
+  <div style="position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:2px solid rgba(255,255,255,.12)"></div>
+  <span class="pill t-label" style="background:rgba(255,255,255,.16)">Verification pending</span>
+  <div class="t-headline" style="margin-top:var(--space-12)">Visit booked</div>
+  <div class="t-body" style="opacity:.85;margin-top:var(--space-4)">Keep your shop open and PAN, Aadhaar handy.</div>
+ </div>
+ <div class="card" style="margin-top:-32px;position:relative;display:flex;align-items:center;gap:var(--space-16);background:var(--gradient-agent-ticket)">
+  <div style="width:64px;border-radius:var(--radius-lg);background:var(--color-bg-surface);box-shadow:var(--shadow-card);text-align:center;overflow:hidden;flex:none">
+   <div class="t-label" style="background:var(--color-brand-primary);color:var(--color-text-on-brand);padding:var(--space-2) 0">WED</div>
+   <div class="t-headline" style="padding:var(--space-4) 0 0">3</div><div class="t-label muted" style="padding-bottom:var(--space-4)">Dec</div>
+  </div>
+  <div style="flex:1"><div class="t-title">12 PM – 4 PM</div><div class="t-label sec">Afternoon · Main Bazaar Road shop</div><div class="t-label link" style="margin-top:var(--space-8)">Change time ›</div></div>
+ </div>
+ <div class="card">
+  <div class="tlx">
+   <div class="it done"><span class="dot" style="color:var(--color-text-on-inverse)"><svg width="12" height="12"><use href="#chk"/></svg></span><div class="t-body-strong">Application submitted</div><div class="t-label muted">01/12/2026 · ₹99 paid</div></div>
+   <div class="it live"><span class="dot" style="animation:pulse 2s infinite"></span><div class="t-body-strong">Shop verification visit</div><div class="t-label link">Wed 3 Dec · 12 PM – 4 PM</div></div>
+   <div class="it"><span class="dot"></span><div class="t-body-strong sec">Agent ID created</div><div class="t-label muted">Login details by SMS</div></div>
+  </div>
+ </div>
+ <div class="dock" style="grid-template-columns:1fr 1fr"><div class="cta2 t-button">Call executive</div><div class="cta2 t-button">Refresh ↻</div></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+def MIRROR = "https://maven-central.storage-download.googleapis.com/maven2/"
+def fix = { RepositoryHandler repos ->
+    repos.all { r ->
+        if (r instanceof MavenArtifactRepository && r.url.toString().contains("repo.maven.apache.org")) { r.url = MIRROR }
+    }
+}
+beforeSettings { settings ->
+    settings.pluginManagement.repositories { maven { url MIRROR }; google(); gradlePluginPortal() }
+    fix(settings.pluginManagement.repositories)
+    fix(settings.dependencyResolutionManagement.repositories)
+}
+allprojects {
+    fix(buildscript.repositories)
+    fix(repositories)
+}

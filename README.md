@@ -29,3 +29,7 @@ For another app (Sharingan), pass its package and API host:
 `code_inventory.py <jadx_sources> <apktool> <out> com.example example.com`.
 `retrofit_endpoints.py` needs no arguments beyond the paths and also works on
 R8-obfuscated release builds, where `@GET` is renamed (e.g. to `@ai3`).
+
+## Other work in this repo
+
+- `m1-journey/`: M1 journey optimisation (current vs proposed screens, deck, Flutter demo app of the new flow). See `m1-journey/README.md`.

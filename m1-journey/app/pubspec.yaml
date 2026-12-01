@@ -1,0 +1,39 @@
+name: spice_m1_demo
+description: "Demo build of the proposed Spice Money M1 onboarding journey (mocked backend)."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  camera: ^0.12.2
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/img/
+  fonts:
+    - family: Noto Sans
+      fonts:
+        - asset: assets/fonts/NotoSans-500.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSans-700.ttf
+          weight: 700
+        - asset: assets/fonts/NotoSans-800.ttf
+          weight: 800
+    - family: Noto Sans Devanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-500.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSansDevanagari-700.ttf
+          weight: 700
+        - asset: assets/fonts/NotoSansDevanagari-800.ttf
+          weight: 800
