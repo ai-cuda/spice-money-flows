@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module'; import { execSync } from 'node:child_process'; import fs from 'node:fs';
+const pw = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/playwright');
+const ids = JSON.parse(fs.readFileSync('index.json')).map(x => x[0]);
+const b = await pw.chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 2, locale: 'en-IN' })).newPage();
+const errs = []; p.on('pageerror', e => errs.push(e.message));
+await p.goto('file://' + process.cwd() + '/screenpack.html', { waitUntil: 'load', timeout: 20000 }).catch(e => console.log('goto', e.message));
+await p.evaluate(() => document.fonts.ready);
+fs.mkdirSync('png', { recursive: true });
+for (const id of ids) await (await p.$(`#${id} .phone`)).screenshot({ path: `png/${id}.png` });
+console.log('shot', ids.length, 'errors', errs);
+await b.close();

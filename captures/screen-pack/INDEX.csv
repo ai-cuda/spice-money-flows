@@ -1,0 +1,65 @@
+Module,File,Source
+Login UI,01-splash.png,Rebuilt from APK
+Login UI,02-welcome.png,Rebuilt from APK
+Login UI,03-allow-permissions.png,Rebuilt from APK
+Login UI,04-login-adhikari-id-and-password.png,Rebuilt from APK
+Login UI,05-login-pin.png,Rebuilt from APK
+Login UI,06-forgot-pin.png,Rebuilt from APK
+Main Dashboard,01-home-top-wallet-banner-banking-services.png,Rebuilt from APK
+Main Dashboard,02-home-recharges-and-bills-view-more-open.png,Rebuilt from APK
+Main Dashboard,03-home-spice-pay-accept-payments-government-and-shg-services.png,Rebuilt from APK
+Main Dashboard,04-history-tab.png,Rebuilt from APK
+Spice Pay,01-add-cash-customer-details.png,Rebuilt from APK
+Spice Pay,02-add-cash-charges-confirmation.png,Rebuilt from APK
+Spice Pay,03-add-cash-success-receipt.png,Rebuilt from APK
+Spice Pay,04-withdraw-cash-customer-details.png,Rebuilt from APK
+Spice Pay,05-withdraw-cash-scan-customer-qr.png,Rebuilt from APK
+Spice Pay,06-withdraw-cash-success.png,Rebuilt from APK
+Spice Pay,07-spice-pay-crm-dashboard.png,Rebuilt from APK
+Accept Payments,01-activate-bluetooth-speaker-qr.png,Rebuilt from APK
+Accept Payments,02-accept-payment-business-and-qr.png,Rebuilt from APK
+Accept Payments,03-generated-amount-qr.png,Rebuilt from APK
+Accept Payments,04-payment-received.png,Rebuilt from APK
+Accept Payments,05-download---share-qr.png,Rebuilt from APK
+Government Services,01-apply-pan-card-important-pan-update.png,Rebuilt from APK
+Government Services,02-service-not-available-pan-switched-off.png,Rebuilt from APK
+SHG Services,01-shg-bank-withdraw-form.png,Rebuilt from APK
+SHG Services,02-shg-bank-withdraw-filled.png,Rebuilt from APK
+SHG Services,03-account-details-and-beneficiaries.png,Rebuilt from APK
+SHG Services,04-fingerprint-capture.png,Rebuilt from APK
+SHG Services,05-shg-withdrawal-success.png,Rebuilt from APK
+Banking Services,01-aeps-cash-withdraw.png,Prototype (APK-based)
+Banking Services,02-aeps-select-bank.png,Prototype (APK-based)
+Banking Services,03-aeps-bank-selected.png,Prototype (APK-based)
+Banking Services,04-aeps-select-biometric-device.png,Prototype (APK-based)
+Banking Services,05-aeps-fingerprint-capture.png,Prototype (APK-based)
+Banking Services,06-aeps-menu.png,Prototype (APK-based)
+Banking Services,07-nsdl-ekyc-detail-verification.png,Prototype (APK-based)
+Banking Services,08-nsdl-ekyc-completed.png,Prototype (APK-based)
+Banking Services,09-money-transfer-dmt-chooser.png,Live capture (staging)
+Banking Services,10-upi-cash-point-intro.png,Live capture (staging)
+Banking Services,11-upi-cash-point-intro-get-started.png,Live capture (staging)
+Banking Services,12-axis-banking-hub.png,Live capture (staging)
+Banking Services,13-axis-savings-rekyc.png,Live capture (staging)
+Recharges and Bills,01-home-recharges-and-bills.png,Prototype (APK-based)
+Recharges and Bills,02-customer-mobile-entry.png,Prototype (APK-based)
+Recharges and Bills,03-customer-display.png,Prototype (APK-based)
+Recharges and Bills,04-select-state.png,Prototype (APK-based)
+Recharges and Bills,05-electricity-select-board.png,Prototype (APK-based)
+Recharges and Bills,06-electricity-consumer-details.png,Prototype (APK-based)
+Recharges and Bills,07-electricity-bill-details.png,Prototype (APK-based)
+Recharges and Bills,08-confirm-payment.png,Prototype (APK-based)
+Recharges and Bills,09-processing-payment.png,Prototype (APK-based)
+Recharges and Bills,10-receipt-success.png,Prototype (APK-based)
+Recharges and Bills,11-loan-select-lender.png,Prototype (APK-based)
+Recharges and Bills,12-loan-details.png,Prototype (APK-based)
+Recharges and Bills,13-loan-emi-found.png,Prototype (APK-based)
+Recharges and Bills,14-loan-receipt.png,Prototype (APK-based)
+Recharges and Bills,15-bulk-repayment-upload-options.png,Prototype (APK-based)
+Recharges and Bills,16-bulk-customers-list.png,Prototype (APK-based)
+Recharges and Bills,17-bulk-payment-review.png,Prototype (APK-based)
+Recharges and Bills,18-bulk-payment-summary.png,Prototype (APK-based)
+Recharges and Bills,19-education-fees-select-institute.png,Prototype (APK-based)
+Recharges and Bills,20-low-wallet-balance.png,Prototype (APK-based)
+Recharges and Bills,21-live-bbps-mobile-entry.png,Live capture (staging)
+Main Dashboard,05-live-home-production-look.png,Live capture (staging)
